@@ -1,14 +1,14 @@
 {
-  "updated": "2026-11-23",
-  "source": "manual",
+  "updated": "2026-11-30",
+  "source": "Live Tennis API",
   "ranking": {
     "zverev": 1,
     "sinner": 2,
     "alcaraz": 3,
     "shelton": 4,
     "medvedev": 5,
-    "cobolli": 6,
-    "fils": 7,
+    "fils": 6,
+    "cobolli": 7,
     "tiafoe": 8,
     "fritz": 9,
     "jodar": 10,
