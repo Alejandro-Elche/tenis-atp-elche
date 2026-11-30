@@ -327,7 +327,7 @@
     <h2>Top 15 del ranking ATP</h2>
     <p class="intro">Fichas y biografías de los mejores jugadores del mundo.</p>
     <p class="aviso" style="margin-top:0">
-      📊 Ranking ATP a fecha de 23 de noviembre de 2026. El ranking cambia cada semana: consulta la
+      📊 Ranking ATP a fecha de <span id="fecha-ranking">23 de noviembre de 2026</span>. El ranking cambia cada semana: consulta la
       <a href="https://www.atptour.com/en/rankings/singles" target="_blank" rel="noopener">clasificación oficial</a>
       para ver la lista actualizada.
     </p>
@@ -508,6 +508,29 @@
   <p>Web de aficionados sobre tenis ATP · No afiliada a la ATP.</p>
   <p>Hecha con HTML y publicada con <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a>.</p>
 </footer>
+
+<script>
+// Actualiza puestos y orden de las fichas con rankings.json (lo genera el robot de GitHub cada semana).
+// Si el fichero no existe o falla, la página se queda con los números escritos a mano.
+fetch("rankings.json", { cache: "no-cache" })
+  .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function (d) {
+    var rejilla = document.querySelector(".rejilla.jugadores");
+    var fichas = Array.prototype.slice.call(rejilla.querySelectorAll(".jugador"));
+    fichas.forEach(function (f) {
+      var r = d.ranking && d.ranking[f.id];
+      if (r) { f.dataset.rank = r; f.querySelector(".puesto").textContent = r; }
+    });
+    fichas.sort(function (a, b) { return (a.dataset.rank || 9999) - (b.dataset.rank || 9999); })
+          .forEach(function (f) { rejilla.appendChild(f); });
+    if (d.updated) {
+      var meses = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+      var p = d.updated.split("-");
+      document.getElementById("fecha-ranking").textContent = +p[2] + " de " + meses[+p[1] - 1] + " de " + p[0];
+    }
+  })
+  .catch(function () {});
+</script>
 
 </body>
 </html>
