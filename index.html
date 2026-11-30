@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%20%3Ccircle%20cx=%2232%22%20cy=%2232%22%20r=%2230%22%20fill=%22%23d8e83c%22/%3E%20%3Cpath%20d=%22M9%2017C22%2022%2022%2042%209%2047M55%2017C42%2022%2042%2042%2055%2047%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%223%22%20stroke-linecap=%22round%22/%3E%20%3Cpath%20d=%22M33%2056C31%2044%2033%2034%2036%2024%22%20fill=%22none%22%20stroke=%22%231f4d2b%22%20stroke-width=%225%22%20stroke-linecap=%22round%22/%3E%20%3Cg%20fill=%22none%22%20stroke=%22%231f4d2b%22%20stroke-width=%224%22%20stroke-linecap=%22round%22%3E%20%3Cpath%20d=%22M36%2024C28%2017%2019%2018%2013%2025%22/%3E%3Cpath%20d=%22M36%2024C32%2014%2024%2010%2017%2011%22/%3E%3Cpath%20d=%22M36%2024C38%2013%2045%208%2053%209%22/%3E%3Cpath%20d=%22M36%2024C44%2017%2052%2019%2056%2027%22/%3E%3Cpath%20d=%22M36%2024C38%2031%2045%2034%2051%2033%22/%3E%3Cpath%20d=%22M36%2024C32%2030%2025%2032%2019%2030%22/%3E%20%3C/g%3E%20%3C/svg%3E">
+  <title>Tenis ATP · Guía del circuito masculino</title>
+  <meta name="description" content="Guía sobre el circuito ATP: torneos, superficies, historia, jugadores del top 15 y enlaces útiles.">
+  <style>
+    :root {
+      --verde: #1f4d2b;
+      --verde-claro: #2e7d46;
+      --pelota: #d4e157;
+      --arcilla: #c8643b;
+      --fondo: #f6f7f2;
+      --texto: #1d241f;
+      --tarjeta: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--verde), var(--verde-claro));
+      color: #fff;
+      padding: 0 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    }
+    nav {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem 1.5rem;
+      padding: .8rem 0;
+    }
+    .logo { font-weight: 800; font-size: 1.2rem; letter-spacing: .5px; }
+    .logo span { color: var(--pelota); }
+    nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1rem; }
+    nav a { color: #fff; text-decoration: none; font-size: .95rem; opacity: .9; }
+    nav a:hover { opacity: 1; text-decoration: underline; }
+
+    .hero {
+      background: linear-gradient(rgba(31,77,43,.88), rgba(31,77,43,.88)), repeating-linear-gradient(90deg, #2e7d46 0 40px, #2a7040 40px 80px);
+      color: #fff;
+      text-align: center;
+      padding: 5rem 1.25rem 4.5rem;
+    }
+    .hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.15; margin-bottom: 1rem; }
+    .hero h1 em { font-style: normal; color: var(--pelota); }
+    .hero p { max-width: 640px; margin: 0 auto 1.8rem; font-size: 1.1rem; opacity: .95; }
+    .boton {
+      display: inline-block;
+      background: var(--pelota);
+      color: var(--verde);
+      font-weight: 700;
+      padding: .75rem 1.6rem;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .boton:hover { filter: brightness(1.08); }
+
+    main { max-width: 1000px; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+    section { padding: 2.5rem 0 .5rem; scroll-margin-top: 4rem; }
+    h2 {
+      font-size: 1.7rem;
+      color: var(--verde);
+      margin-bottom: .4rem;
+    }
+    h2::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 4px;
+      background: var(--pelota);
+      border-radius: 2px;
+      margin-top: .35rem;
+    }
+    .intro { margin: 1rem 0 1.4rem; max-width: 720px; }
+
+    .rejilla {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+    .tarjeta {
+      background: var(--tarjeta);
+      border-radius: 14px;
+      padding: 1.2rem 1.3rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07);
+      border-top: 5px solid var(--verde-claro);
+    }
+    .tarjeta h3 { font-size: 1.05rem; margin-bottom: .3rem; }
+    .tarjeta p { font-size: .93rem; color: #43504a; }
+    .tarjeta.dura { border-top-color: #3b78c8; }
+    .tarjeta.arcilla { border-top-color: var(--arcilla); }
+    .tarjeta.hierba { border-top-color: var(--verde-claro); }
+    .tarjeta.cubierta { border-top-color: #7a5ab5; }
+
+    .tabla-wrap { overflow-x: auto; background: var(--tarjeta); border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.07); }
+    table { width: 100%; border-collapse: collapse; min-width: 520px; }
+    th, td { padding: .8rem 1rem; text-align: left; }
+    th { background: var(--verde); color: #fff; font-size: .9rem; }
+    tr:nth-child(even) td { background: #f1f4ee; }
+    td small { color: #5b675f; }
+
+    .aviso {
+      background: #fffbe0;
+      border-left: 5px solid var(--pelota);
+      padding: .9rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      font-size: .93rem;
+    }
+    .aviso a { color: var(--verde-claro); font-weight: 600; }
+
+    /* Jugadores */
+    .rejilla.jugadores { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.2rem; margin-top: 1.4rem; }
+    .jugador { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+    .foto {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(135deg, var(--verde), var(--verde-claro));
+      display: grid;
+      place-items: center;
+      color: rgba(255,255,255,.85);
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+    .foto img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+    .puesto {
+      position: absolute;
+      top: .7rem;
+      left: .7rem;
+      z-index: 2;
+      background: var(--pelota);
+      color: var(--verde);
+      font-weight: 800;
+      font-size: .95rem;
+      min-width: 2.2rem;
+      height: 2.2rem;
+      padding: 0 .5rem;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,.25);
+    }
+    .jugador .info { padding: 1rem 1.2rem 1.3rem; }
+    .jugador .info h3 { font-size: 1.15rem; }
+    .jugador .pais { font-size: .88rem; color: #5b675f; margin-bottom: .6rem; }
+    .jugador .bio { font-size: .93rem; color: #43504a; }
+    .jugador .bio.pendiente { font-style: italic; color: #8a948d; }
+    .nota-fotos { font-size: .85rem; color: #5b675f; margin-top: 1.4rem; }
+
+    ul.enlaces { list-style: none; display: grid; gap: .6rem; }
+    ul.enlaces li {
+      background: var(--tarjeta);
+      padding: .8rem 1.1rem;
+      border-radius: 10px;
+      box-shadow: 0 1px 6px rgba(0,0,0,.06);
+    }
+    ul.enlaces a { color: var(--verde-claro); font-weight: 600; }
+
+    footer {
+      background: var(--verde);
+      color: #dfe8e0;
+      text-align: center;
+      padding: 1.6rem 1.25rem;
+      font-size: .88rem;
+    }
+    footer a { color: var(--pelota); }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">🎾 Tenis <span>ATP</span></div>
+    <ul>
+      <li><a href="#circuito">Circuito</a></li>
+      <li><a href="#superficies">Superficies</a></li>
+      <li><a href="#torneos">Torneos</a></li>
+      <li><a href="#historia">Historia</a></li>
+      <li><a href="#jugadores">Jugadores</a></li>
+      <li><a href="#enlaces">Enlaces</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>El circuito <em>ATP</em> de tenis, explicado</h1>
+  <p>Torneos, superficies, categorías y un poco de historia del tenis masculino profesional. Todo en un mismo sitio.</p>
+  <a class="boton" href="#circuito">Empezar</a>
+</div>
+
+<main>
+
+  <section id="circuito">
+    <h2>¿Qué es la ATP?</h2>
+    <p class="intro">
+      La ATP (Association of Tennis Professionals) es la organización que gestiona el circuito profesional masculino.
+      Cada temporada, los jugadores suman puntos en torneos repartidos por todo el mundo y esos puntos determinan
+      el ranking, que decide quién entra en cada torneo y quién clasifica para las ATP Finals.
+    </p>
+    <div class="rejilla">
+      <div class="tarjeta">
+        <h3>🏆 Grand Slams</h3>
+        <p>Los cuatro torneos más importantes. Reparten más puntos (2000 al campeón) y se juegan al mejor de cinco sets.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>⭐ Masters 1000</h3>
+        <p>Nueve torneos de máximo nivel tras los Grand Slams. El campeón se lleva 1000 puntos.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>🥈 ATP 500 y 250</h3>
+        <p>Torneos de categoría media y base del circuito, con 500 y 250 puntos para el campeón.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>🏁 ATP Finals</h3>
+        <p>Cierra la temporada. Participan los mejores ocho jugadores del año en el ranking de la temporada.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="superficies">
+    <h2>Las superficies</h2>
+    <p class="intro">
+      La superficie cambia por completo el estilo de juego: la velocidad de la bola y la altura del bote
+      favorecen a unos jugadores u otros.
+    </p>
+    <div class="rejilla">
+      <div class="tarjeta arcilla">
+        <h3>Tierra batida</h3>
+        <p>Superficie lenta con botes altos. Premia la resistencia y los puntos largos. Ejemplo: Roland Garros.</p>
+      </div>
+      <div class="tarjeta hierba">
+        <h3>Hierba</h3>
+        <p>Rápida y con botes bajos. Favorece el saque y el juego agresivo. Ejemplo: Wimbledon.</p>
+      </div>
+      <div class="tarjeta dura">
+        <h3>Pista dura</h3>
+        <p>Velocidad intermedia y bote regular. Es la más común del circuito. Ejemplos: Open de Australia y US Open.</p>
+      </div>
+      <div class="tarjeta cubierta">
+        <h3>Pista cubierta</h3>
+        <p>Sin viento ni lluvia, suele ser rápida. Muy habitual en la gira de final de temporada.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="torneos">
+    <h2>Torneos principales</h2>
+    <p class="intro">Los torneos que marcan la temporada, ordenados aproximadamente en el calendario.</p>
+
+    <div class="tabla-wrap">
+      <table>
+        <thead>
+          <tr><th>Torneo</th><th>Categoría</th><th>Superficie</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Open de Australia <small>(Melbourne)</small></td><td>Grand Slam</td><td>Pista dura</td></tr>
+          <tr><td>Indian Wells</td><td>Masters 1000</td><td>Pista dura</td></tr>
+          <tr><td>Miami</td><td>Masters 1000</td><td>Pista dura</td></tr>
+          <tr><td>Montecarlo</td><td>Masters 1000</td><td>Tierra batida</td></tr>
+          <tr><td>Madrid</td><td>Masters 1000</td><td>Tierra batida</td></tr>
+          <tr><td>Roma</td><td>Masters 1000</td><td>Tierra batida</td></tr>
+          <tr><td>Roland Garros <small>(París)</small></td><td>Grand Slam</td><td>Tierra batida</td></tr>
+          <tr><td>Wimbledon <small>(Londres)</small></td><td>Grand Slam</td><td>Hierba</td></tr>
+          <tr><td>Canadá <small>(Toronto/Montreal)</small></td><td>Masters 1000</td><td>Pista dura</td></tr>
+          <tr><td>Cincinnati</td><td>Masters 1000</td><td>Pista dura</td></tr>
+          <tr><td>US Open <small>(Nueva York)</small></td><td>Grand Slam</td><td>Pista dura</td></tr>
+          <tr><td>Shanghái</td><td>Masters 1000</td><td>Pista dura</td></tr>
+          <tr><td>París-Bercy</td><td>Masters 1000</td><td>Pista cubierta</td></tr>
+          <tr><td>ATP Finals <small>(Turín)</small></td><td>Torneo de final de año</td><td>Pista cubierta</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="aviso">
+      📅 Las fechas, sedes y formatos pueden cambiar de una temporada a otra. Consulta siempre el calendario oficial
+      en la web de la ATP.
+    </p>
+  </section>
+
+  <section id="historia">
+    <h2>Un poco de historia</h2>
+    <p class="intro">
+      El circuito ATP nació en 1990, aunque la ATP como asociación de jugadores se fundó en 1972. La era moderna
+      ha estado marcada por varias generaciones de grandes campeones.
+    </p>
+    <div class="rejilla">
+      <div class="tarjeta">
+        <h3>Los años 90</h3>
+        <p>Dominaron Pete Sampras y Andre Agassi, con una rivalidad que enganchó a medio mundo.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>El "Big Three"</h3>
+        <p>Roger Federer, Rafael Nadal y Novak Djokovic dominaron los Grand Slams durante casi dos décadas y cambiaron los récords del deporte.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>La nueva generación</h3>
+        <p>Jugadores como Carlos Alcaraz y Jannik Sinner han tomado el relevo en los grandes títulos.</p>
+      </div>
+    </div>
+    <p class="aviso">
+      ✏️ Esta sección es un resumen general. Puedes ampliarla con tus jugadores favoritos, sus récords y sus
+      mejores partidos.
+    </p>
+  </section>
+
+  <section id="jugadores">
+    <h2>Top 15 del ranking ATP</h2>
+    <p class="intro">Fichas y biografías de los mejores jugadores del mundo.</p>
+    <p class="aviso" style="margin-top:0">
+      📊 Ranking ATP a fecha de <span id="fecha-ranking">23 de noviembre de 2026</span>. El ranking cambia cada semana: consulta la
+      <a href="https://www.atptour.com/en/rankings/singles" target="_blank" rel="noopener">clasificación oficial</a>
+      para ver la lista actualizada.
+    </p>
+
+    <!--
+      CÓMO EDITAR UNA FICHA
+      1. Biografía: sustituye el texto de <p class="bio pendiente"> por la biografía
+         y quita la palabra " pendiente" de la clase (queda class="bio").
+      2. Foto: guarda la imagen en la carpeta "fotos" con el nombre indicado en el src
+         (por ejemplo fotos/zverev.jpg). Si la foto no existe, se ven las iniciales.
+      3. Si cambia el ranking, edita el número del círculo verde y mueve la ficha de sitio.
+    -->
+
+    <div class="rejilla jugadores">
+
+      <article class="tarjeta jugador" id="zverev">
+        <div class="foto"><span>AZ</span><img src="zverev.jpg" alt="Alexander Zverev" onerror="this.remove()"><div class="puesto">1</div></div>
+        <div class="info">
+          <h3>Alexander Zverev</h3>
+          <p class="pais">🇩🇪 Alemania</p>
+          <p class="bio">Nació en Hamburgo en 1997 en una familia en la que el tenis era el oficio de la casa: sus padres jugaron para la Unión Soviética y su hermano mayor, Mischa, también fue profesional. Convive con la diabetes tipo 1 desde los cuatro años y la gestiona incluso en plena final de un Grand Slam. Tras perder la final del US Open de 2020 después de ganar los dos primeros sets, tardó seis años en quitarse esa espina: en 2026 ganó Roland Garros y el US Open, sus dos primeros majors, y el 2 de noviembre llegó por fin al número uno mundial, con 29 años.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta jugador" id="sinner">
+        <div class="foto"><span>JS</span><img src="sinner.jpg" alt="Jannik Sinner" onerror="this.remove()"><div class="puesto">2</div></div>
+        <div class="info">
+          <h3>Jannik Sinner</h3>
+          <p class="pais">🇮🇹 Italia</p>
+          <p class="bio">Creció en Sesto, un pueblo de los Dolomitas, y de niño competía en esquí antes de dedicarse por completo al tenis, ya adolescente y lejos de casa. En 2026 tuvo una primera mitad de año casi perfecta: ganó los cinco primeros Masters 1000 de la temporada, completó el Golden Masters y conquistó su segundo Wimbledon, el quinto Grand Slam de su carrera. Pero una lesión en la rodilla, que arrastra desde aquella final, le obligó a dar la temporada por terminada en octubre. Ahora toca recuperarse sin prisas.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta jugador" id="alcaraz">
+        <div class="foto"><span>CA</span><img src="alcaraz.jpg" alt="Carlos Alcaraz" onerror="this.remove()"><div class="puesto">3</div></div>
+        <div class="info">
+          <h3>Carlos Alcaraz</h3>
+          <p class="pais">🇪🇸 España</p>
+          <p class="bio">Murciano de nacimiento, empezó a ganar cosas importantes cuando casi nadie esperaba que fuera tan pronto. En enero de 2026 conquistó el Open de Australia y, con 22 años, completó el Career Grand Slam como el jugador más joven de la historia. Poco después, una lesión de muñeca lo apartó del circuito durante meses y se perdió Roland Garros y Wimbledon. Volvió a lo grande: ganó Tokio, Viena, el Masters de París —que se le resistía— y las ATP Finals, su primer título en Turín.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta jugador" id="shelton">
+        <div class="foto"><span>BS</span><img src="shelton.jpg" alt="Ben Shelton" onerror="this.remove()"><div class="puesto">4</div></div>
+        <div class="info">
+          <h3>Ben Shelton</h3>
+          <p class="pais">🇺🇸 Estados Unidos</p>
+          <p class="bio">Zurdo y de saque potentísimo, nació en Atlanta en 2002 y empezó a jugar de la mano de su padre, Bryan, exprofesional y hoy también su entrenador. Pasó por la Universidad de Florida, donde ganó el título nacional universitario individual en 2022, y dio el salto al profesionalismo ese mismo año. En 2026 sumó cuatro títulos (Dallas, Múnich, Stuttgart y Montreal) y disputó su primera final de Grand Slam en el US Open, tras eliminar a Alcaraz en cuartos y a su compatriota Tiafoe en semifinales; allí se topó con Zverev.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta jugador" id="medvedev">
+        <div class="foto"><span>DM</span><img src="medvedev.jpg" alt="Daniil Medvedev" onerror="this.remove()"><div class="puesto">5</div></div>
+        <div class="info">
+          <h3>Daniil Medvedev</h3>
+          <p class="pais">Rusia</p>
+          <p class="bio">Moscovita, nacido en 1996, fuera de la pista disfruta con el ajedrez, la lectura y la PlayStation. Dentro de ella, su palmarés incluye el US Open de 2021, en una final en la que frenó el Grand Slam de Djokovic, las ATP Finals de 2020 y el número uno mundial en 2022. Este 2026 ha tenido dos caras: cuatro títulos y la final de Indian Wells, pero ningún cuarto de final en un Grand Slam. Aun así, se ganó su sitio entre los ocho mejores del año y llegó a semifinales en Turín.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta jugador" id="cobolli">
+        <div class="foto"><span>FC</span><img src="cobolli.jpg" alt="Flavio Cobolli" onerror="this.remove()"><div class="puesto">6</div></div>
+        <div class="info">
+          <h3>Flavio Cobolli</h3>
+          <p class="pais">🇮🇹 Italia</p>
+          <p class="bio">Nació en Florencia, pero es romano de corazón: se crió en Roma, jugó de lateral derecho en las categorías inferiores de la Roma y sigue siendo hincha del club. Su ídolo es Totti y su plato favorito, la lasaña. Su padre, Stefano, fue profesional y hoy es su entrenador. 2026 ha sido su gran año: ganó el ATP 500 de Acapulco y, en París, llegó a su primera final de Grand Slam, donde llevó a Zverev a cinco sets. Con ella entró por primera vez en el top 10 y se estrenó en las ATP Finals.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta jugador" id="fils">
+        <div class="foto"><span>AF</span><img src="fils.jpg" alt="Arthur Fils" onerror="this.remove()"><div class="puesto">7</div></div>
+        <div class="info">
+          <h3>Arthur Fils</h3>
+          <p class="pais">🇫🇷 Francia</p>
+          <p class="bio">Empezó a jugar con cinco años de la mano de su padre y a los doce ya entrenaba con la federación francesa, siempre con su familia al lado. Su sueño, dice, es ganar un Grand Slam y ser número uno. Una fractura por estrés en la espalda, sufrida en Roland Garros 2025, lo tuvo ocho meses parado, y en 2026 una lesión de cadera le impidió jugar el torneo de casa. Aun así volvió en febrero y ganó Barcelona y, en Cincinnati, su primer Masters 1000, convirtiéndose en el campeón francés más joven de la historia de esa categoría. Con Goran Ivanišević en su banquillo, debutó en las ATP Finals.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta jugador" id="tiafoe">
+        <div class="foto"><span>FT</span><img src="tiafoe.jpg" alt="Frances Tiafoe" onerror="this.remove()"><div class="puesto">8</div></div>
+        <div class="info">
+          <h3>Frances Tiafoe</h3>
+          <p class="pais">🇺🇸 Estados Unidos</p>
+          <p class="bio">Nació en Maryland en 1998 junto a su hermano gemelo Franklin, hijos de inmigrantes de Sierra Leona que huyeron de la guerra civil. Su padre era jefe de mantenimiento en un centro de tenis juvenil de College Park, y los gemelos crecieron entre sus pistas; Frances empezó a jugar con cuatro años. De allí ha salido un jugador conocido como «Big Foe» y por su carisma, capaz de ganar a Nadal en el US Open de 2022. En 2026 llegó a su tercera semifinal en Nueva York, alcanzó el mejor ranking de su carrera, el octavo puesto, y se estrenó en las ATP Finals.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta jugador" id="fritz">
+        <div class="foto"><span>TF</span><img src="fritz.jpg" alt="Taylor Fritz" onerror="this.remove()"><div class="puesto">9</div></div>
+        <div class="info">
+          <h3>Taylor Fritz</h3>
+          <p class="pais">🇺🇸 Estados Unidos</p>
+          <p class="bio">Hijo menor de tres hermanos, creció rodeado de tenis: su madre, Kathy May, fue top 10 de la WTA y su padre, Guy, es entrenador. Empezó a jugar con dos años, tuvo a Sampras (que le regaló una tarta en su cumpleaños 18) y a Del Potro como ídolos, y fuera de la pista le gustan el golf y el FIFA. Ganó Indian Wells en 2022 ante Nadal, fue finalista del US Open 2024 y llegó a ser cuarto del mundo. En 2026 tardó en estrenarse, pero cerró fuerte: ganó Washington en agosto y Estocolmo en noviembre, su primer título en pista cubierta, y terminó otro año entre los diez mejores.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta jugador" id="jodar">
+        <div class="foto"><span>RJ</span><img src="jodar.jpg" alt="Rafael Jódar" onerror="this.remove()"><div class="puesto">10</div></div>
+        <div class="info">
+          <h3>Rafael Jódar</h3>
+          <p class="pais">🇪🇸 España</p>
+          <p class="bio">Nacido en Madrid en 2006 y criado en el Club de Tenis Chamartín, donde empezó a jugar con cuatro años, es hijo único. Pasó por la Universidad de Virginia y dio el salto al profesionalismo a finales de 2025. Empezó 2026 siendo el 168 del mundo y en abril, en Marrakech, ganó su primer título ATP. Después llegaron semifinales en Barcelona, cuartos en Madrid, Roma y Roland Garros, y finales en Washington y en el Masters 1000 de Shanghái. El 2 de noviembre entró en el top 10, apenas 287 días después de su debut en el circuito, y fue el primer jugador en llegar a las ATP Finals en el mismo año en que debutó.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta jugador" id="deminaur">
+        <div class="foto"><span>AD</span><img src="deminaur.jpg" alt="Alex de Minaur" onerror="this.remove()"><div class="puesto">11</div></div>
+        <div class="info">
+          <h3>Alex de Minaur</h3>
+          <p class="pais">🇦🇺 Australia</p>
+          <p class="bio">Nació en Sydney, hijo de padre uruguayo y madre española, y a los cinco años se mudó a Alicante, donde sigue entrenando. Habla inglés, español y francés y reparte su vida entre Australia y España; es del Real Madrid por su madre y adora el golf. Le llaman «Demon» y Djokovic lo ha definido como el jugador más rápido del circuito. En 2026 ganó Rotterdam, alcanzó su mejor ranking (quinto, en julio) y se casó con la tenista británica Katie Boulter. Se quedó a las puertas de las ATP Finals como primer suplente y en Pekín tuvo que retirarse de la final ante Djokovic.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta jugador" id="djokovic">
+        <div class="foto"><span>ND</span><img src="djokovic.jpg" alt="Novak Djokovic" onerror="this.remove()"><div class="puesto">12</div></div>
+        <div class="info">
+          <h3>Novak Djokovic</h3>
+          <p class="pais">🇷🇸 Serbia</p>
+          <p class="bio">Nació en Belgrado en 1987 y, con 39 años, sigue siendo la vara con la que se mide todo lo demás. Tiene 24 Grand Slam, récord masculino, y un 2026 que él mismo describió como muy duro: rozó el número 25 en la final del Open de Australia, cayó en semifinales de Wimbledon ante Sinner y no ganó un título hasta octubre. Lo hizo en Pekín, donde conquistó su séptimo China Open y el título 102 de su carrera, a uno de los 103 de Federer. Con él alargó a 21 las temporadas seguidas con al menos un trofeo.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta jugador" id="paul">
+        <div class="foto"><span>TP</span><img src="paul.jpg" alt="Tommy Paul" onerror="this.remove()"><div class="puesto">13</div></div>
+        <div class="info">
+          <h3>Tommy Paul</h3>
+          <p class="pais">🇺🇸 Estados Unidos</p>
+          <p class="bio">Nació en Nueva Jersey, pero se crió en Greenville, Carolina del Norte, donde aprendió a jugar sobre tierra batida; empezó a los siete años, animado por sus padres. Ganó Roland Garros júnior en 2015, venciendo en la final a Fritz, con quien casi una década después compartiría el bronce olímpico en dobles en París 2024. Su mejor ranking es el octavo puesto (junio de 2025) y su mejor resultado en un major, las semifinales del Open de Australia 2023. En 2026 jugó cuatro finales y ganó una, en Houston, tras salvar tres bolas de campeonato ante Burruchaga, un título que le permitió completar el pleno de superficies.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta jugador" id="lehecka">
+        <div class="foto"><span>JL</span><img src="lehecka.jpg" alt="Jiří Lehečka" onerror="this.remove()"><div class="puesto">14</div></div>
+        <div class="info">
+          <h3>Jiří Lehečka</h3>
+          <p class="pais">🇨🇿 Chequia</p>
+          <p class="bio">Nació en Mladá Boleslav, pero es de Kněžmost, un pueblo de Bohemia al que sigue ligado. Hijo de dos deportistas —su padre nadador, su madre atleta—, de niño admiraba a Berdych y a Štěpánek, y en el circuito le llaman «Lehy». Tiene dos títulos, Adelaida 2024 y Brisbane 2025, y en 2026 dio el salto más grande de su carrera: llegó a su primera final de un Masters 1000, en Miami, sin perder un solo juego de servicio hasta ella, y alcanzó el puesto 12 del mundo. También disputó las finales de Tokio, ante Alcaraz, y de Basilea.</p>
+        </div>
+      </article>
+
+      <article class="tarjeta jugador" id="mensik">
+        <div class="foto"><span>JM</span><img src="mensik.jpg" alt="Jakub Menšík" onerror="this.remove()"><div class="puesto">15</div></div>
+        <div class="info">
+          <h3>Jakub Menšík</h3>
+          <p class="pais">🇨🇿 Chequia</p>
+          <p class="bio">Nacido en Prostějov en 2005, una ciudad muy ligada al tenis checo, creció con dos pistas casi a la puerta de casa. Djokovic, su ídolo, se fijó en él tras ver su final júnior del Open de Australia 2022 y lo invitó a entrenar en Belgrado. En 2025, con 19 años, lo derrotó en la final del Masters 1000 de Miami (7-6, 7-6) y se convirtió en el campeón de menor ranking en la historia del torneo. En 2026 ganó Auckland, llegó a semifinales de Roland Garros y se llevó el título de dobles mixtos del US Open. Para desconectar, juega a las cartas después de los partidos.</p>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="nota-fotos">Las fotografías pertenecen a sus respectivos titulares (federaciones nacionales y fotógrafos).</p>
+  </section>
+
+  <section id="ranking">
+    <h2>Ranking ATP</h2>
+    <p class="intro">
+      El ranking se actualiza cada semana, así que para ver la clasificación real lo mejor es consultar la fuente oficial.
+    </p>
+    <a class="boton" style="background:var(--verde);color:#fff" href="https://www.atptour.com/en/rankings/singles" target="_blank" rel="noopener">Ver ranking oficial →</a>
+  </section>
+
+  <section id="enlaces">
+    <h2>Enlaces útiles</h2>
+    <p class="intro">Para seguir la actualidad, los resultados y los calendarios:</p>
+    <ul class="enlaces">
+      <li><a href="https://www.atptour.com" target="_blank" rel="noopener">ATP Tour</a> · web oficial del circuito</li>
+      <li><a href="https://www.itftennis.com" target="_blank" rel="noopener">ITF</a> · Federación Internacional de Tenis</li>
+      <li><a href="https://www.rolandgarros.com" target="_blank" rel="noopener">Roland Garros</a> · web oficial</li>
+      <li><a href="https://www.wimbledon.com" target="_blank" rel="noopener">Wimbledon</a> · web oficial</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Web de aficionados sobre tenis ATP · No afiliada a la ATP.</p>
+  <p>Hecha con HTML y publicada con <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a>.</p>
+</footer>
+
+<script>
+// Actualiza puestos y orden de las fichas con rankings.json (lo genera el robot de GitHub cada semana).
+// Si el fichero no existe o falla, la página se queda con los números escritos a mano.
+fetch("rankings.json", { cache: "no-cache" })
+  .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function (d) {
+    var rejilla = document.querySelector(".rejilla.jugadores");
+    var fichas = Array.prototype.slice.call(rejilla.querySelectorAll(".jugador"));
+    fichas.forEach(function (f) {
+      var r = d.ranking && d.ranking[f.id];
+      if (r) { f.dataset.rank = r; f.querySelector(".puesto").textContent = r; }
+    });
+    fichas.sort(function (a, b) { return (a.dataset.rank || 9999) - (b.dataset.rank || 9999); })
+          .forEach(function (f) { rejilla.appendChild(f); });
+    if (d.updated) {
+      var meses = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+      var p = d.updated.split("-");
+      document.getElementById("fecha-ranking").textContent = +p[2] + " de " + meses[+p[1] - 1] + " de " + p[0];
+    }
+  })
+  .catch(function () {});
+</script>
+
+</body>
+</html>
